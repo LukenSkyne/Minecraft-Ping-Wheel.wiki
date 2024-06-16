@@ -9,16 +9,20 @@ Example Minecraft Instance/
 
 ## Server
 
-As of version 1.8 of Ping Wheel, the server can be configured through the following config file:
+The server can be configured through the config file, or by operators using the `/pingwheel:server` command.
 ```json
 {
-  "globalChannelDisabled": false,
+  "defaultChannelMode": "AUTO",
   "msToRegenerate": 1000,
   "rateLimit": 5
 }
 ```
 Breakdown of the server config values:
-- `globalChannelDisabled`: When true, the global channel can not be used by players. Attempting to do so displays a warning in their chat along with instructions on how to switch channels.
+- `defaultChannelMode`: Modifies the behavior of the default channel. When the default channel can't be used, a warning is displayed in a players chat along with instructions on how to switch channels.
+  - `AUTO`: Acts similar to the global channel, but players who use a team only send and receive to and from their team members.
+  - `DISABLED`: The default channel is disabled, forcing players to switch to their own channels.
+  - `GLOBAL`: Disregarding the teams, the default channel always broadcasts to all players in the default channel.
+  - `TEAM_ONLY`: Players have to join a team in order to send pings.
 - `msToRegenerate`: The duration in milliseconds before regenerating a ping usage.
 - `rateLimit`: The number of pings a player can send in a "burst" before waiting for the regeneration. Setting this to `1` results in a regular cooldown. The value `0` is used to disable the rate limit altogether.
 
@@ -43,6 +47,7 @@ The client config looks like this:
   "nameLabelForced": false,
   "pingSize": 100,
   "channel": "",
+  "removeRadius": 10,
   "raycastDistance": 1024,
   "safeZoneLeft": 5,
   "safeZoneRight": 5,
@@ -50,6 +55,7 @@ The client config looks like this:
   "safeZoneBottom": 60
 }
 ```
-In case you are encountering compatibility issues, here is a breakdown of the hidden entries:
+In case you need to change them, here is a breakdown of the hidden entries:
+- `removeRadius`: When using the ping hotkey while aiming at an existing ping, this radius (in Minecraft pixels) is used to determine if your cursor is in range to remove it (disabled until a ping exists longer than `correctionPeriod`).
 - `raycastDistance`: The maximum range (in blocks) that is passed to the games raycasting algorithm. A known incompatibility with Immersive Portals can be fixed by decreasing this value to 255 (or 511 in newer versions).
 - `safeZone*`: The directional indicators leave a gap to the screen edge to respect the pre-defined boundaries. The values are in scaled minecraft pixel format and adhere to the GUI scaling.
