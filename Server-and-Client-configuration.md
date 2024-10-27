@@ -13,6 +13,7 @@ The server can be configured through the config file, or by operators using the 
 ```json
 {
   "defaultChannelMode": "AUTO",
+  "playerTrackingEnabled": true,
   "msToRegenerate": 1000,
   "rateLimit": 5
 }
@@ -23,6 +24,7 @@ Breakdown of the server config values:
   - `DISABLED`: The default channel is disabled, forcing players to switch to their own channels.
   - `GLOBAL`: Disregarding the teams, the default channel always broadcasts to all players in the default channel.
   - `TEAM_ONLY`: Players have to join a team in order to send pings.
+- `playerTrackingEnabled`: When pinging a player, the default behavior is the same as with any other entity, where the ping sticks to the target. When set to `false`, the server will prevent players from being trackable with the ping mechanic.
 - `msToRegenerate`: The duration in milliseconds before regenerating a ping usage.
 - `rateLimit`: The number of pings a player can send in a "burst" before waiting for the regeneration. Setting this to `1` results in a regular cooldown. The value `0` is used to disable the rate limit altogether.
 
