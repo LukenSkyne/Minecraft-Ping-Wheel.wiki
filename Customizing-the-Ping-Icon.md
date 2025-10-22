@@ -1,17 +1,17 @@
 As of version 1.5 of Ping Wheel, the default ping icon can be changed with resource packs.  
-To achieve this, your resource pack can provide an image for `ping-wheel/textures/ping.png`, which might look like this:
+To achieve this, your resource pack can provide an image for `pingwheel/textures/ping.png`, which might look like this:
 ```
 Example Resource Pack/
 ├─ pack.mcmeta
 ├─ assets/
-│  ├─ ping-wheel/
+│  ├─ pingwheel/
 │  │  ├─ textures/
 │  │  │  ├─ ping.png
 ```
 
 ## Important Notes
 
-* Ping Wheel version 1.5 or higher
+* Ping Wheel version 1.5-1.11 use the `ping-wheel` directory, as of Ping Wheel version 1.12, the assets directory is `pingwheel`
 * Aspect ratios other than 1:1 (square) will result in a stretched texture
 * We recommend using 16x16 textures for least distorted results at distance
 * It is best practice to only use the border of your texture for outlines and not for the icon itself
