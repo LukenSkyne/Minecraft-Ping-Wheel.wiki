@@ -2,8 +2,8 @@ The configuration files for Ping Wheel can be found in the Minecraft instance in
 ```
 Example Minecraft Instance/
 ├─ config/
-│  ├─ ping-wheel.json
-│  ├─ ping-wheel.server.json
+│  ├─ pingwheel.json
+│  ├─ pingwheel.server.json
 ```
 :warning: **NOTE**: these files are only loaded on startup, so it is advised to change them while the game is not running.
 
@@ -46,9 +46,13 @@ The client config looks like this:
   "correctionPeriod": 1.0,
   "itemIconVisible": true,
   "directionIndicatorVisible": true,
-  "nameLabelForced": false,
+  "playerInfoMode": "HOLD",
+  "teamColorMode": "FULL",
   "pingSize": 100,
   "channel": "",
+  "serverChannels": {
+    "localhost": ""
+  },
   "removeRadius": 10,
   "raycastDistance": 1024,
   "safeZoneLeft": 5,
